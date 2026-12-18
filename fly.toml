@@ -1,0 +1,20 @@
+app = "fittrack"
+primary_region = "sin"
+
+[build]
+
+[env]
+  DATA_DIR = "/data"
+  PORT = "8080"
+  COOKIE_SECURE = "1"
+
+[mounts]
+  source = "fittrack_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0

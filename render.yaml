@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: fittrack
+    runtime: docker
+    plan: starter          # persistent disks need a paid instance
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: fittrack-data
+      mountPath: /data
+      sizeGB: 1
