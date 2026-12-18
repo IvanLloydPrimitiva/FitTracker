@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for fittrackerip on 2026-12-18T16:38:00Z
+# fly.toml app configuration file generated for fittracker-ip on 2026-12-18T16:49:34Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'fittrackerip'
+app = 'fittracker-ip'
 primary_region = 'iad'
 
 [build]
