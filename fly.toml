@@ -1,20 +1,29 @@
-app = "fittrack"
-primary_region = "sin"
+# fly.toml app configuration file generated for fittrackerip on 2026-12-18T16:38:00Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'fittrackerip'
+primary_region = 'iad'
 
 [build]
-
 [env]
-  DATA_DIR = "/data"
-  PORT = "8080"
-  COOKIE_SECURE = "1"
+  COOKIE_SECURE = '1'
+  DATA_DIR = '/data'
+  PORT = '8080'
 
-[mounts]
-  source = "fittrack_data"
-  destination = "/data"
+[[mounts]]
+  source = 'data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
